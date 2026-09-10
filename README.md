@@ -1,93 +1,80 @@
+<div align="center">
+
 # Bhanu Manideep Vejendla
 
-### Senior Data Engineer — Azure, AWS, GCP
+### Senior Data Engineer · Azure · AWS · GCP
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-vejendlabhanu-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/vejendlabhanu)
-[![Email](https://img.shields.io/badge/Email-bhanumanideepvejendla%40gmail.com-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:bhanumanideepvejendla@gmail.com)
-![Location](https://img.shields.io/badge/Raleigh,%20North%20Carolina-USA-555?style=flat&logo=googlemaps&logoColor=white)
+I build data systems that stay reliable when volumes grow, source data changes and failures happen.
 
-I've been building data pipelines for about seven years, mostly on Azure, AWS and GCP. Most of that has been in places where the data mattered a bit more than usual: insurance, banking, healthcare, and one stint in gaming.
+[Portfolio](https://bhanuvejendla.com) · [LinkedIn](https://www.linkedin.com/in/vejendlabhanu) · [Email](mailto:bhanumanideepvejendla@gmail.com)
 
-I work mainly in Python, Spark and Databricks. What I tend to focus on is the unglamorous part that decides whether anyone actually trusts the numbers. Checking data before it lands. Making sure a job can run twice without causing a mess. Writing schemas that don't fall over the week the source system changes. I've owned pipelines end to end, on-call included.
+</div>
 
-## Projects
+---
 
-Five things I built to show how I work. They all run, they all have tests and CI, and in every README I've written down why I made each choice rather than just describing what the code does.
+## About me
 
-### [nyc-taxi-lakehouse](https://github.com/Bhanu047/nyc-taxi-lakehouse) &nbsp; [![CI](https://github.com/Bhanu047/nyc-taxi-lakehouse/actions/workflows/ci.yml/badge.svg)](https://github.com/Bhanu047/nyc-taxi-lakehouse/actions/workflows/ci.yml)
+I’m a Senior Data Engineer with seven years of experience across insurance, gaming, financial services and healthcare. I have built batch and streaming pipelines, migrated large datasets, modeled analytics-ready data and automated cloud infrastructure across Azure, AWS and GCP.
 
-PySpark. Bronze, silver, gold, over New York taxi trip records.
+I care most about what happens after a pipeline reaches production. Can it handle late data? Can it be rerun safely? Will a schema change be caught before it reaches a report? Can the team understand why it failed? Those questions shape how I design, test and operate data systems.
 
-I declare the schema instead of letting Spark work it out, because the source ships `airport_fee` as two different types and two different spellings depending on which month you read. Bad rows go to a quarantine table tagged with the rule that caught them, rather than being dropped, so I can measure what's being thrown away and put it back if a rule turns out to be too strict.
+## Technical stack
 
-The zone aggregation is salted in two stages. Spark's adaptive execution handles skewed joins by itself, but it can't split a groupBy key, and JFK has roughly ten times the trips of an average zone.
+| Area | Technologies |
+|---|---|
+| Languages | Python, SQL, PySpark, Scala, Java, Bash |
+| Processing & orchestration | Apache Spark, Databricks, Kafka, Airflow, Azure Data Factory, AWS Glue, Apache Beam |
+| Lakehouse & warehouse | Delta Lake, Snowflake, Amazon Redshift, BigQuery, Synapse Analytics, ADLS, Amazon S3, Parquet |
+| Cloud | Microsoft Azure, AWS, Google Cloud |
+| Platform & delivery | Terraform, Docker, Kubernetes, Jenkins, GitHub Actions, Git |
+| Quality & operations | Data contracts, automated testing, idempotency, checkpointing, backfills, monitoring, lineage |
 
-### [weblog-stream](https://github.com/Bhanu047/weblog-stream) &nbsp; [![CI](https://github.com/Bhanu047/weblog-stream/actions/workflows/ci.yml/badge.svg)](https://github.com/Bhanu047/weblog-stream/actions/workflows/ci.yml)
+## Featured engineering projects
 
-Kafka into Spark Structured Streaming, with a dead-letter path.
+These personal projects show how I make engineering decisions, not only which tools I can use. Each repository includes working code, automated tests and an explanation of the tradeoffs behind the design.
 
-The watermark is the whole design — it decides how late an event can arrive and still count, and everything else follows from it. Too short and you drop real events during any upstream hiccup; too long and state grows until the executors die. So lateness is written out as a column, and the threshold comes from the measured distribution rather than a round number.
+### [Weblog Stream](https://github.com/Bhanu047/weblog-stream)
 
-Three bugs in this one I found by running it and comparing counts, not from the tests. Each has a regression test now, and the README explains all three. The best of them: deduplicating on `event_id` collapsed every malformed record into one row, because they all carry a null id and Spark treats nulls as equal.
+I built an end-to-end streaming pipeline that receives weblog events through Kafka, processes them with Spark Structured Streaming and writes reliable results to Delta Lake. It handles late, duplicate and malformed events through watermarks, bounded-state deduplication, checkpoints and a separate dead-letter path.
 
-### [retail-warehouse](https://github.com/Bhanu047/retail-warehouse) &nbsp; [![CI](https://github.com/Bhanu047/retail-warehouse/actions/workflows/ci.yml/badge.svg)](https://github.com/Bhanu047/retail-warehouse/actions/workflows/ci.yml)
+`Kafka` `PySpark` `Structured Streaming` `Delta Lake` `Docker`
 
-dbt on DuckDB. Staging through marts, 57 tests, a type-2 snapshot, and an incremental fact table.
+### [NYC Taxi Lakehouse](https://github.com/Bhanu047/nyc-taxi-lakehouse)
 
-Money stays in integer cents until the mart boundary and converts through one macro, because floats can't represent `0.10` and the error compounds across a sum. Cancelled orders are kept and flagged rather than filtered, since dropping them makes the cancellation rate unmeasurable.
+I used public NYC taxi data to build a bronze, silver and gold lakehouse pipeline in PySpark. The pipeline enforces schemas, quarantines invalid records instead of silently dropping them, supports safe reruns and uses a two-stage salted aggregation for high-volume zones.
 
-The incremental model has a three-day lookback. Filtering only on dates after the current maximum misses orders that arrive late for a day already loaded, and nothing reports it.
+`PySpark` `Parquet` `Data Quality` `Lakehouse` `pytest`
 
-### [weather-pipeline](https://github.com/Bhanu047/weather-pipeline) &nbsp; [![CI](https://github.com/Bhanu047/weather-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/Bhanu047/weather-pipeline/actions/workflows/ci.yml)
+### [Retail Warehouse](https://github.com/Bhanu047/retail-warehouse)
 
-An Airflow pipeline you can safely run twice.
+I built a retail analytics warehouse with dbt and DuckDB, taking raw records through staging models into tested facts and dimensions. Monetary values stay precise, late-arriving orders are recovered through an incremental lookback and customer history is preserved with a Type 2 snapshot.
 
-It keeps its own watermark instead of relying on Airflow's catchup, so a DAG paused for a month makes one capped request rather than thirty. Every run also re-fetches the last few days, because the source quietly revises recent readings — only safe because the load replaces whole partitions inside a transaction.
+`dbt` `DuckDB` `SQL` `Dimensional Modeling` `SCD Type 2`
 
-Quality checks are split in two. Errors stop the load; warnings get logged and let through, because a pipeline that halts every time a day is slightly incomplete is one whose alerts everybody mutes.
+### [Data Platform Terraform](https://github.com/Bhanu047/data-platform-terraform)
 
-### [data-platform-terraform](https://github.com/Bhanu047/data-platform-terraform) &nbsp; [![CI](https://github.com/Bhanu047/data-platform-terraform/actions/workflows/ci.yml/badge.svg)](https://github.com/Bhanu047/data-platform-terraform/actions/workflows/ci.yml)
+I created reusable Terraform modules for a layered S3 data lake, an AWS Glue catalog and a least-privilege pipeline role. The permissions deliberately prevent transformation jobs from rewriting raw source data, and the infrastructure can be tested without a live AWS account.
 
-The AWS side: a layered S3 lake, a Glue catalog, and a least-privilege role, tested with mocked providers so the suite runs without an AWS account.
-
-The pipeline reads raw and writes curated, and has no write access to raw at all. Raw is often the only copy of what the source actually sent, and a transform job that can rewrite its own input can destroy it. No care in the job prevents that — only the policy does.
+`Terraform` `AWS S3` `AWS Glue` `IAM` `GitHub Actions`
 
 ## Experience
 
-| Company | Role | When |
-| :--- | :--- | :--- |
-| **MetLife** | Azure Data Engineer | Apr 2024 – present |
-| **Epic Games** | AWS Data Engineer | May 2023 – Mar 2024 |
-| **InCred Finance** | GCP Data Engineer | Nov 2020 – Nov 2022 |
-| **Siemens Healthineers** | Data Engineer | Oct 2018 – Oct 2020 |
+| Company | Role | Period |
+|---|---|---|
+| MetLife | Azure Data Engineer | Apr 2024 – Present |
+| Epic Games | AWS Data Engineer | May 2023 – Mar 2024 |
+| InCred Financial Services | GCP Data Engineer | Nov 2020 – Nov 2022 |
+| Siemens Healthineers | Data Engineer | Oct 2018 – Oct 2020 |
 
-Some things I've worked on:
+My work has included cloud migrations, batch and streaming pipelines, warehouse performance tuning, infrastructure automation and reusable patterns for ingestion, CDC, deduplication and recovery. I have worked across the full delivery cycle, including design, code review, deployment and production support.
 
-- At MetLife I wrote a reusable Python pattern covering Synapse integration, change data capture, dedup, aggregation and high-watermark logic. Other teams start from it now instead of rewriting the same thing, and it settled how we handle late-arriving data.
-- Kafka and Spark Streaming jobs for real-time weblog ingestion, with checks that catch bad records before they reach downstream tables instead of after.
-- Terraform for the AWS infrastructure at Epic Games. Management time dropped by around 90% and uptime improved, mostly because environments stopped drifting apart from each other.
-- Snowflake tuning through query profiling and automatic clustering, which brought down both query times and compute cost.
+## Education
 
-## Tech I work with
+**Master of Science in Information Systems — Data Management**  
+Dakota State University · GPA: 3.91/4.00
 
-- **Languages** &nbsp;Python · SQL · PL/SQL · Scala · Java · Bash
-- **Azure** &nbsp;Data Factory · Databricks · Synapse Analytics · ADLS Gen2 · Azure SQL DW · Azure AD
-- **AWS** &nbsp;S3 · Redshift · Glue · Lambda · EMR · Athena · Kinesis · DynamoDB · RDS · EC2 · IAM
-- **GCP** &nbsp;BigQuery · Dataproc · Dataflow · Cloud Storage · Cloud Functions · Data Studio
-- **Data platforms** &nbsp;Databricks · Snowflake · Spark (SQL, Streaming, DataFrames) · Kafka · Airflow · Hive · HDFS · Sqoop
-- **Databases** &nbsp;Oracle · SQL Server · Teradata · MySQL · MongoDB · Cassandra · HBase
-- **Infrastructure** &nbsp;Terraform · Docker · Kubernetes · Jenkins · Git · CI/CD · Elasticsearch · Kibana
-- **Ways of working** &nbsp;Agile/Scrum · TDD · code review · mentoring · on-call ownership
+## Let’s connect
 
-## Education & certifications
+If your team is solving difficult data-platform problems, I’d be glad to hear what you’re building.
 
-**MSc Information Systems**, specialisation in Data Management  
-Dakota State University · Jan 2023 – May 2024 · GPA 3.91 / 4.00
-
-Microsoft Certified: Azure Data Fundamentals &nbsp;·&nbsp; Google Cloud Certified
-
-## Get in touch
-
-Happy to talk about senior data engineering roles.
-
-📧 [bhanumanideepvejendla@gmail.com](mailto:bhanumanideepvejendla@gmail.com) &nbsp;·&nbsp; 💼 [linkedin.com/in/vejendlabhanu](https://linkedin.com/in/vejendlabhanu)
+[bhanuvejendla.com](https://bhanuvejendla.com) · [LinkedIn](https://www.linkedin.com/in/vejendlabhanu) · [bhanumanideepvejendla@gmail.com](mailto:bhanumanideepvejendla@gmail.com)
