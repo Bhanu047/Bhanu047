@@ -37,6 +37,8 @@ These projects show how I turn an idea into a working product and how I make eng
 
 My flagship production project is a live platform built for the Kingdom 846 gaming community. I designed it to organize alliance information, guides and interactive voting in one responsive experience, then deployed and maintained it for real users.
 
+In its first 19 days, the platform generated **3,298 pageviews from 596 visitors across 49 countries**, averaging **4.4 pages per visit**.
+
 `Production Website` `Responsive Design` `Interactive Voting` `Community Platform`
 
 ### [Weblog Stream](https://github.com/Bhanu047/weblog-stream)
