@@ -31,7 +31,13 @@ I care most about what happens after a pipeline reaches production. Can it handl
 
 ## Featured engineering projects
 
-These personal projects show how I make engineering decisions, not only which tools I can use. Each repository includes working code, automated tests and an explanation of the tradeoffs behind the design.
+These projects show how I turn an idea into a working product and how I make engineering decisions around reliability, usability and delivery.
+
+### [Kingdom846 — Live Community Platform](https://kingdom846.com)
+
+My flagship production project is a live platform built for the Kingdom 846 gaming community. I designed it to organize alliance information, guides and interactive voting in one responsive experience, then deployed and maintained it for real users.
+
+`Production Website` `Responsive Design` `Interactive Voting` `Community Platform`
 
 ### [Weblog Stream](https://github.com/Bhanu047/weblog-stream)
 
