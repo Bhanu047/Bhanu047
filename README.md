@@ -4,7 +4,7 @@
 
 ### Senior Data Engineer · Azure · AWS · GCP
 
-I build data systems that stay reliable when volumes grow, source data changes and failures happen.
+I design and build reliable data platforms from ingestion and distributed processing to production-ready lakehouse and warehouse systems.
 
 [Portfolio](https://bhanuvejendla.com) · [LinkedIn](https://www.linkedin.com/in/vejendlabhanu) · [Email](mailto:bhanumanideepvejendla@gmail.com)
 
