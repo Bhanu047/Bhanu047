@@ -43,7 +43,7 @@ In its first 19 days, the platform generated **3,298 pageviews from 596 visitors
 
 ### [Sagi AI](https://github.com/Bhanu047/sagi-ai)
 
-A free, open source AI assistant that runs on your own Windows PC. You can talk to it hands-free, ask about your files, set reminders and practice job interviews. Chats, files and voice stay on the computer, and web search is off until you turn it on.
+A free, open source AI assistant that runs on your own Windows PC or Mac. You can talk to it hands-free, ask about your files, set reminders and practice job interviews. Chats, files and voice stay on the computer, and web search is off until you turn it on.
 
 [![Sagi AI in conversation mode](https://raw.githubusercontent.com/Bhanu047/sagi-ai/main/docs/conversation.png)](https://github.com/Bhanu047/sagi-ai)
 
