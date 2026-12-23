@@ -41,6 +41,14 @@ In its first 19 days, the platform generated **3,298 pageviews from 596 visitors
 
 `Production Website` `Responsive Design` `Interactive Voting` `Community Platform`
 
+### [Sagi AI](https://github.com/Bhanu047/sagi-ai)
+
+A free, open source AI assistant that runs on your own Windows PC. You can talk to it hands-free, ask about your files, set reminders and practice job interviews. Chats, files and voice stay on the computer, and web search is off until you turn it on.
+
+[![Sagi AI in conversation mode](https://raw.githubusercontent.com/Bhanu047/sagi-ai/main/docs/conversation.png)](https://github.com/Bhanu047/sagi-ai)
+
+`Local AI` `Speech Recognition` `JavaScript` `PowerShell` `C#`
+
 ### [Weblog Stream](https://github.com/Bhanu047/weblog-stream)
 
 I built an end-to-end streaming pipeline that receives weblog events through Kafka, processes them with Spark Structured Streaming and writes reliable results to Delta Lake. It handles late, duplicate and malformed events through watermarks, bounded-state deduplication, checkpoints and a separate dead-letter path.
