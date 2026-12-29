@@ -49,6 +49,14 @@ A free, open source AI assistant that runs on your own Windows PC or Mac. Say "H
 
 `Local AI` `Speech Recognition` `JavaScript` `PowerShell` `C#`
 
+### [Sagi Phone](https://github.com/Bhanu047/sagi-phone)
+
+I turned an old Android phone into a companion for my desk. Left alone, it shows a face. Touched, it becomes a deck of keys for apps, meetings, focus time and music. It can connect to a computer as a Bluetooth keyboard, so nothing has to be installed there. It is free, open source and still a test version. [Read the story](https://bhanuvejendla.com/blog/phone-control-deck).
+
+[![Sagi Phone as a deck of keys](https://raw.githubusercontent.com/Bhanu047/sagi-phone/main/docs/deck-sagi.webp)](https://github.com/Bhanu047/sagi-phone)
+
+`Android` `Java` `JavaScript` `WebGL` `Bluetooth`
+
 ### [Weblog Stream](https://github.com/Bhanu047/weblog-stream)
 
 I built an end-to-end streaming pipeline that receives weblog events through Kafka, processes them with Spark Structured Streaming and writes reliable results to Delta Lake. It handles late, duplicate and malformed events through watermarks, bounded-state deduplication, checkpoints and a separate dead-letter path.
